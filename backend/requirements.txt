@@ -1,0 +1,8 @@
+fastapi==0.115.6
+uvicorn==0.34.0
+httpx==0.28.1
+beautifulsoup4==4.12.3
+pypdf==5.1.0
+pandas==2.2.3
+langdetect==1.0.9
+stop-words==2018.7.23

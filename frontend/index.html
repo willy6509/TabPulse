@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TabPulse — Open-Access DOI Research Triage</title>
+  <link rel="icon" type="image/png" href="icons/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="site-wrapper">
+    <header class="journal-header">
+      <div class="brand-group">
+        <img
+          src="icons/icon.png"
+          alt="TabPulse Logo"
+          class="brand-logo"
+          onerror="this.style.display='none'"
+        />
+        <div>
+          <div class="brand-title">TabPulse</div>
+          <div class="brand-sub">Open-Access DOI Verification, Critical Review &amp; Dataset Export</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="backendStatus" class="pill pill-neutral">Checking API</span>
+      </div>
+    </header>
+
+    <section class="lookup-strip" aria-label="DOI Lookup">
+      <form id="doiForm" class="lookup-form">
+        <label for="doiInput" class="sr-only">Enter DOI or doi.org link</label>
+        <input
+          id="doiInput"
+          type="text"
+          placeholder="Enter public DOI (e.g. 10.3390/make5040083 or https://doi.org/...)"
+          autocomplete="off"
+          required
+        />
+        <button id="btnAnalyzeDoi" class="btn-primary" type="submit">Analyze DOI</button>
+      </form>
+      <p class="lookup-note">
+        Analyzes Open-Access / public articles only. Closed or paywalled DOIs display an access warning.
+      </p>
+    </section>
+
+    <div id="statusBox" class="notice-bar hidden" role="status"></div>
+
+    <main id="articleLayout" class="article-layout hidden">
+      <article class="article-main">
+        <div class="meta-topline">
+          <span id="oaBadge" class="pill pill-oa">Open Access</span>
+          <span id="pubDate" class="meta-text"></span>
+          <span id="sourceTag" class="mono-pill"></span>
+        </div>
+
+        <h1 id="paperTitle" class="article-title"></h1>
+        <div id="paperAuthors" class="article-authors"></div>
+        <div id="paperVenue" class="article-venue"></div>
+
+        <div class="toolbar-row">
+          <button id="btnDownloadCsv" class="btn-outline" type="button">Export CSV</button>
+          <button id="btnDownloadJson" class="btn-outline" type="button">Export JSON</button>
+          <a id="publisherLink" class="btn-link hidden" href="#" target="_blank" rel="noopener">Publisher Page &nearr;</a>
+        </div>
+
+        <section class="doc-section">
+          <h2>Core Summary &amp; Keywords</h2>
+          <ul id="summaryList" class="doc-list"></ul>
+          <div class="subsection-label">Top Keywords</div>
+          <div id="keywordsList" class="chip-row"></div>
+        </section>
+
+        <section class="doc-section">
+          <h2>Critical Research Review</h2>
+
+          <div class="subsection-label">Three-Sentence Brief (Problem · Approach · Caveat)</div>
+          <ol id="threeSentenceList" class="brief-ol"></ol>
+
+          <div class="review-columns">
+            <div class="review-box">
+              <div class="subsection-label">Problem &amp; Gap</div>
+              <ul id="problemList" class="doc-list"></ul>
+            </div>
+            <div class="review-box">
+              <div class="subsection-label">Baselines &amp; Comparisons</div>
+              <ul id="baselineList" class="doc-list"></ul>
+            </div>
+            <div class="review-box">
+              <div class="subsection-label">Boundaries &amp; Limitations</div>
+              <ul id="limitList" class="doc-list"></ul>
+            </div>
+          </div>
+
+          <div class="subsection-label">Three Layers (Findings · Interpretation · Extrapolation)</div>
+          <div id="threeLayersBox" class="layers-stack"></div>
+
+          <div class="subsection-label">Scope Prompts to Check</div>
+          <div id="scopePromptsList" class="chip-row"></div>
+
+          <div class="subsection-label">Critical Reading Checklist</div>
+          <ul id="checklistList" class="doc-list checklist-muted"></ul>
+        </section>
+
+        <section class="doc-section">
+          <h2>Years &amp; Key Figures</h2>
+          <div class="subsection-label">Detected Years</div>
+          <div id="yearsList" class="chip-row"></div>
+
+          <div class="subsection-label">Frequent Numbers &amp; Metrics</div>
+          <div id="figuresList" class="chip-row"></div>
+
+          <div class="subsection-label">Numeric Highlights</div>
+          <ul id="highlightsList" class="doc-list"></ul>
+        </section>
+      </article>
+
+      <aside class="article-sidebar">
+        <div class="sidebar-card">
+          <h3>Document Metrics</h3>
+          <dl id="metricsDl" class="metrics-dl"></dl>
+        </div>
+
+        <div class="sidebar-card">
+          <h3>Publication Details</h3>
+          <dl id="pubDetailsDl" class="metrics-dl"></dl>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

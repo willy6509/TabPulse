@@ -1039,7 +1039,7 @@ def render_html_list(items: List[str], fallback: str = "No explicit cues detecte
 
 def main() -> None:
     st.set_page_config(
-        page_title="TabPulse — Research Triage & Critical Review",
+        page_title="TabPulse",
         layout="wide",
     )
     inject_streamlit_css()
